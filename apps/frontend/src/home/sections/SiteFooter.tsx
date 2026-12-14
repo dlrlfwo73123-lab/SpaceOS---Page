@@ -13,7 +13,7 @@ export const SiteFooter = () => (
           </p>
         </div>
         <nav aria-label="페이지 안내" className="col-span-6 lg:col-span-2 lg:col-start-7">
-          <p className="t-label text-white/45">Home</p>
+          <p className="t-label text-white/60">Home</p>
           <ul className="mt-4 grid gap-2.5 text-[15px]">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
@@ -23,7 +23,7 @@ export const SiteFooter = () => (
           </ul>
         </nav>
         <div className="col-span-6 lg:col-span-3 lg:col-start-10">
-          <p className="t-label text-white/45">Product</p>
+          <p className="t-label text-white/60">Product</p>
           <ul className="mt-4 grid gap-2.5 text-[15px]">
             <li><a href={exploreHref()} className="link-quiet text-white/80 hover:text-white">상권 분석 대시보드</a></li>
             <li><a href="#cost" className="link-quiet text-white/80 hover:text-white">입점 비용 계산기</a></li>

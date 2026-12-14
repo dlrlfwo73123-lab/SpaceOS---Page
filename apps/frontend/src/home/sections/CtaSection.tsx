@@ -3,11 +3,24 @@ import { exploreHref } from '../lib/links';
 
 export const CtaSection = () => (
   <section aria-labelledby="cta-title" className="relative overflow-hidden bg-accent py-[var(--section-y-md)]">
-    <svg aria-hidden="true" className="pointer-events-none absolute -right-28 top-1/2 hidden h-[130%] -translate-y-1/2 lg:block xl:right-0" viewBox="0 0 400 400">
-      {Array.from({ length: 9 }, (_, i) => (
-        <rect key={i} x={40} y={20 + i * 42} width={320} height={30} fill="none" stroke="#1D3B31" strokeOpacity={i === 4 ? 1 : 0.18} strokeWidth={i === 4 ? 2 : 1} />
-      ))}
-      <rect x={40} y={188} width={320} height={30} fill="#1D3B31" fillOpacity={0.08} />
+    <svg aria-hidden="true" className="pointer-events-none absolute right-[4%] top-1/2 hidden h-[118%] -translate-y-1/2 xl:block" viewBox="0 0 360 440">
+      {Array.from({ length: 8 }, (_, i) => {
+        const floor = 8 - i;
+        const active = floor === 4;
+        return (
+          <g key={floor}>
+            <rect x={0} y={i * 54} width={360} height={46} fill="#1D3B31" fillOpacity={active ? 1 : 0.07} />
+            <text x={16} y={i * 54 + 28} fill={active ? '#C9F36A' : '#1D3B31'} fillOpacity={active ? 1 : 0.45} style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 500 }}>
+              {floor}F
+            </text>
+            {active && (
+              <text x={344} y={i * 54 + 28} textAnchor="end" fill="#C9F36A" style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 500 }}>
+                38평 · 입점 검토
+              </text>
+            )}
+          </g>
+        );
+      })}
     </svg>
     <div className="container-page relative">
       <p className="t-label text-primary">Start with your location</p>

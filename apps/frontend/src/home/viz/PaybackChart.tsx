@@ -56,7 +56,7 @@ export const PaybackChart = ({ cumulative, paybackMonths }: PaybackChartProps) =
         </text>
       ))}
       <path d={area} fill="#C9F36A" opacity={0.16} clipPath="url(#above-zero)" />
-      <path d={area} fill="#E07A5F" opacity={0.14} clipPath="url(#below-zero)" />
+      <path d={area} fill="#FFFFFF" opacity={0.06} clipPath="url(#below-zero)" />
       <line x1={PAD.left} x2={W - PAD.right} y1={y(0)} y2={y(0)} stroke="rgb(255 255 255 / 0.55)" />
       <path d={line} fill="none" stroke="#C9F36A" strokeWidth={2.4} strokeLinejoin="round" />
       {payback !== null && (

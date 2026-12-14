@@ -143,12 +143,12 @@ export const CostSection = ({ inputs, onChange, result }: CostSectionProps) => {
 
             <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {totals.map((total) => (
-                <div key={total.kind} className="flex items-start gap-3">
-                  <span className={`mt-1.5 h-3 w-3 shrink-0 rounded-[2px] ${KIND_META[total.kind].swatch}`} aria-hidden="true" />
-                  <div>
-                    <dt className="text-[14px] text-muted">{KIND_META[total.kind].label}</dt>
-                    <dd className="t-num text-[19px] font-[660] tracking-[-0.03em]">{formatManwon(total.amount)}</dd>
-                  </div>
+                <div key={total.kind}>
+                  <dt className="flex items-center gap-2.5 text-[14px] text-muted">
+                    <span className={`h-3 w-3 shrink-0 rounded-[2px] ${KIND_META[total.kind].swatch}`} aria-hidden="true" />
+                    {KIND_META[total.kind].label}
+                  </dt>
+                  <dd className="t-num pl-[22px] text-[19px] font-[660] tracking-[-0.03em]">{formatManwon(total.amount)}</dd>
                 </div>
               ))}
             </dl>

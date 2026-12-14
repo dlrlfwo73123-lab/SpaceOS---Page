@@ -34,7 +34,7 @@ export const HomePage = () => {
 
   return (
     <>
-      <a href="#main" className="btn btn-ink fixed left-4 top-3 z-[60] -translate-y-24 focus:translate-y-0">
+      <a href="#main" className="btn btn-ink sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60]">
         본문으로 건너뛰기
       </a>
       <SiteHeader />

@@ -23,7 +23,7 @@ export const Hero = () => {
     <section aria-labelledby="hero-title" className="relative pt-[calc(var(--header-h)+clamp(40px,7vw,96px))]">
       <div className="container-page">
         <div className="grid-12 items-end gap-y-14">
-          <div className="col-span-12 lg:col-span-5 lg:pb-6">
+          <div className="col-span-12 lg:col-span-8 xl:col-span-5 xl:pb-6">
             <p className="t-label reveal text-muted">
               <span className="mr-2 inline-block h-2 w-2 translate-y-[-1px] rounded-full bg-accent ring-1 ring-primary" aria-hidden="true" />
               Location Intelligence for Founders
@@ -39,7 +39,7 @@ export const Hero = () => {
               <br />
               보입니다
             </h1>
-            <p className="t-lead reveal mt-8 max-w-[34rem]" style={{ '--reveal-delay': '120ms' } as React.CSSProperties}>
+            <p className="t-lead reveal mt-8 max-w-[34rem] xl:max-w-[29rem]" style={{ '--reveal-delay': '120ms' } as React.CSSProperties}>
               PlaceOS는 창업자가 입지를 고르고, 입점 비용을 따지고, 사업성을 검증하는 과정을 하나의 작업
               공간에서 이어 줍니다. 계약서에 서명하기 전에 필요한 숫자를 먼저 보여 드립니다.
             </p>
@@ -53,14 +53,14 @@ export const Hero = () => {
             </div>
           </div>
 
-          <figure className="reveal relative col-span-12 lg:col-span-7 lg:col-start-6" style={{ '--reveal-delay': '140ms' } as React.CSSProperties}>
+          <figure className="reveal relative col-span-12 xl:col-span-7 xl:col-start-6" style={{ '--reveal-delay': '140ms' } as React.CSSProperties}>
             <div className="relative overflow-hidden rounded-[10px] border border-line bg-surface">
               <div className="flex items-center justify-between border-b border-line px-5 py-3">
                 <span className="t-label text-ink">Seoul · Vacancy Index</span>
                 <span className="t-label text-muted">예시 데이터</span>
               </div>
               <div
-                className="relative px-4 pb-4 pt-3 sm:px-8 lg:pb-6 lg:pl-[200px] lg:pr-6"
+                className="relative px-4 pb-4 pt-3 sm:px-8 xl:pb-6 xl:pl-[230px] xl:pr-6"
                 style={{
                   backgroundImage:
                     'linear-gradient(to right, rgb(23 35 31 / 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgb(23 35 31 / 0.045) 1px, transparent 1px)',
@@ -74,7 +74,7 @@ export const Hero = () => {
               </div>
             </div>
 
-            <div className="relative z-10 mx-4 -mt-8 max-w-[360px] rounded-[10px] border border-line bg-surface p-5 shadow-[0_24px_48px_-28px_rgb(23_35_31/0.35)] sm:ml-auto sm:mr-6 lg:absolute lg:-left-10 lg:bottom-8 lg:mx-0 lg:mt-0 lg:w-[290px]">
+            <div className="relative z-10 mx-4 -mt-8 max-w-[360px] rounded-[10px] border border-line bg-surface p-5 shadow-[0_24px_48px_-28px_rgb(23_35_31/0.35)] sm:ml-auto sm:mr-6 xl:absolute xl:-left-10 xl:bottom-8 xl:mx-0 xl:mt-0 xl:w-[290px]">
               <div className="flex items-baseline justify-between">
                 <p className="text-[15px] font-[680] tracking-[-0.02em]">성동구 · 성수동2가</p>
                 <span className="t-label text-[10px] text-muted">Bldg. 214</span>

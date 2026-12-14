@@ -384,3 +384,8 @@
   background-color: #e8f8c4;
   background-image: repeating-linear-gradient(-45deg, var(--color-primary) 0 1.5px, transparent 1.5px 6px);
 }
+
+/* 틴트 면 위의 보조 글자는 한 단계 진하게 (4.46:1 → 5.58:1) */
+.bg-tint .text-muted {
+  color: #56625c;
+}

@@ -45,12 +45,17 @@ const SeoulMapBase = ({
 }: SeoulMapProps) => {
   const geometry = useMemo(() => buildSeoulGeometry(width, 6), [width]);
   const breaks = useMemo(() => getBreaks(Object.values(values)), [values]);
+  // 면의 실제 명도 단계 — 어두운 면(3·4단계) 위 이름은 밝은 글자로
+  const toneIndex = (value: number) => {
+    const rank = classIndex(value, breaks);
+    return lowerIsBetter ? CHOROPLETH.length - 1 - rank : rank;
+  };
   const selected = geometry.shapes.find((shape) => shape.code === selectedCode);
   const [wrapRef, renderedWidth] = useElementWidth<HTMLDivElement>(width);
   // 글자는 화면 픽셀 기준 11px 로 유지하고, 좁은 화면에서는 선택한 구 이름만 남긴다
   const pxToUnits = width / renderedWidth;
   const labelSize = 11 * pxToUnits;
-  const roomForAllLabels = renderedWidth >= 440;
+  const roomForAllLabels = renderedWidth >= 400;
 
   return (
     <div ref={wrapRef}>
@@ -112,7 +117,7 @@ const SeoulMapBase = ({
             pointerEvents="none"
             className="select-none"
             style={{ fontSize: labelSize, fontWeight: shape.code === selectedCode ? 700 : 500, letterSpacing: '-0.02em' }}
-            fill={shape.code === selectedCode || classIndex(values[shape.code] ?? 0, breaks) < 3 || lowerIsBetter ? '#17231F' : '#F7F8F4'}
+            fill={shape.code === selectedCode || toneIndex(values[shape.code] ?? 0) < 3 ? '#17231F' : '#F7F8F4'}
           >
             {shape.name.replace(/구$/, '')}
           </text>
