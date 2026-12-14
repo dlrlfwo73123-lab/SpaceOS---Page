@@ -9,6 +9,15 @@ const isGHPages = process.env.GITHUB_PAGES === 'true';
 export default defineConfig({
   base: isGHPages ? '/SpaceOS---Page/' : '/',
   plugins: [react(), tailwindcss()],
+  // 두 페이지로 빌드: / = 브랜드 홈(가벼운 번들), /explore/ = 기존 지도 대시보드
+  build: {
+    rollupOptions: {
+      input: {
+        home: fileURLToPath(new URL('./index.html', import.meta.url)),
+        explore: fileURLToPath(new URL('./explore/index.html', import.meta.url)),
+      },
+    },
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
