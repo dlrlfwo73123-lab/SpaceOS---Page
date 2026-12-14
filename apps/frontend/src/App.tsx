@@ -30,7 +30,11 @@ function SimpleModal({ title, onClose, children }: { title: string; onClose: () 
 const BuildingTwin = lazy(() => import('./components/BuildingTwin'));
 
 export default function App() {
-  const [guCode, setGuCode] = useState('');
+  // 홈페이지의 '이 구로 탐색' 링크(?gu=구코드)로 들어오면 해당 구를 선택한 상태로 연다
+  const [guCode, setGuCode] = useState(() => {
+    const requested = new URLSearchParams(window.location.search).get('gu') ?? '';
+    return SEOUL_GU.some((g) => g.code === requested) ? requested : '';
+  });
   const [dongCode, setDongCode] = useState('');
   const [industryCode, setIndustryCode] = useState('ALL');
   const [selectedBuildingId, setSelectedBuildingId] = useState<string | null>(null);
@@ -86,10 +90,10 @@ export default function App() {
       {/* 상단 헤더 바 */}
       <header className="flex flex-shrink-0 items-center justify-between gap-3 bg-slate-900/95 px-4 py-2.5 backdrop-blur-sm border-b border-slate-700">
         <div className="flex items-center gap-3 min-w-0">
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">SpaceOS</p>
+          <a href={import.meta.env.BASE_URL} className="group block rounded focus:outline-none focus-visible:ring-1 focus-visible:ring-indigo-400" aria-label="PlaceOS 홈으로">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400 group-hover:text-slate-200">← PlaceOS</p>
             <h1 className="text-sm font-bold text-white leading-tight">서울 상권분석</h1>
-          </div>
+          </a>
           {/* 현재 선택 */}
           <div className="hidden sm:flex items-center gap-1.5 text-xs">
             <span className="rounded-full bg-indigo-600/80 px-2.5 py-0.5 font-semibold text-white">
